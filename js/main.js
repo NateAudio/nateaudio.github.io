@@ -21,6 +21,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (!hero || !canvas || !ctx || !trigger || !audio) return;
 
+  // Make the trigger a direct child of the whole Hero so its absolute
+  // coordinates are based on the full page section, not the right column.
+  hero.appendChild(trigger);
+
   const rootStyle = document.documentElement.style;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const noteCharacters = ["♪", "♫", "♩", "♬"];
@@ -62,6 +66,37 @@ document.addEventListener("DOMContentLoaded", () => {
     seedScene();
   }
 
+  // Keep the idle musical constellation in the sky and away from the
+  // planet. The planet exclusion is intentionally generous so drifting notes
+  // do not skim across its face.
+  function randomSkyPosition(width, height, mobile) {
+    const skyTop = height * 0.10;
+    const skyBottom = height * 0.50;
+
+    for (let attempt = 0; attempt < 40; attempt += 1) {
+      const x = width * (mobile ? 0.08 : 0.48) +
+        Math.random() * width * (mobile ? 0.84 : 0.48);
+      const y = skyTop + Math.random() * (skyBottom - skyTop);
+
+      // Approximate responsive planet bounds in Hero-canvas coordinates.
+      const planetLeft = mobile ? width * 0.70 : width * 0.76;
+      const planetRight = width * 1.02;
+      const planetTop = mobile ? height * 0.33 : height * 0.34;
+      const planetBottom = height * 0.57;
+      const padding = mobile ? 18 : 32;
+
+      const overPlanet =
+        x > planetLeft - padding &&
+        x < planetRight + padding &&
+        y > planetTop - padding &&
+        y < planetBottom + padding;
+
+      if (!overPlanet) return { x, y };
+    }
+
+    return { x: width * 0.62, y: height * 0.22 };
+  }
+
   function seedScene() {
     const { width, height } = heroSize();
     const mobile = width < 768;
@@ -84,9 +119,10 @@ document.addEventListener("DOMContentLoaded", () => {
     depths.sort(() => Math.random() - 0.5);
 
     depths.forEach((depth) => {
+      const position = randomSkyPosition(width, height, mobile);
       idleNotes.push({
-        x: width * (mobile ? 0.10 : 0.52) + Math.random() * width * (mobile ? 0.80 : 0.43),
-        y: height * (0.20 + Math.random() * 0.62),
+        x: position.x,
+        y: position.y,
         character: noteCharacters[Math.floor(Math.random() * noteCharacters.length)],
         depth,
         size: (mobile ? 8.5 : 9) + depth * (mobile ? 12 : 15),
@@ -246,9 +282,30 @@ document.addEventListener("DOMContentLoaded", () => {
         note.x += Math.sin(time * 0.42 + note.phase) * note.depth * 2.2 * delta;
       }
 
-      if (note.y < -35 || note.x < -45 || note.x > width + 45) {
-        note.y = height + 30;
-        note.x = width * (width < 768 ? .10 : .52) + Math.random() * width * (width < 768 ? .80 : .43);
+      if (
+        note.y < -35 ||
+        note.x < -45 ||
+        note.x > width + 45 ||
+        note.y > height * 0.50
+      ) {
+        const position = randomSkyPosition(width, height, width < 768);
+        note.x = position.x;
+        note.y = position.y;
+      }
+
+      // Hard sky guard. This runs immediately before drawing, so an idle
+      // note can never be painted below the skyline or over the planet.
+      const skyBottom = height * 0.53;
+      const overPlanet =
+        note.x > width * 0.75 &&
+        note.x < width * 0.99 &&
+        note.y > height * 0.34 &&
+        note.y < height * 0.57;
+
+      if (note.y >= skyBottom || overPlanet) {
+        const position = randomSkyPosition(width, height, width < 768);
+        note.x = position.x;
+        note.y = position.y;
       }
 
       const alpha = Math.min(.80, .10 + note.depth * .50 + (playing ? music.avg * .13 + pulse * .06 : 0));

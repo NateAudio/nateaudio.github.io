@@ -18,8 +18,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     .home-landmark-planet {
       position: absolute;
-      right: 4%;
-      top: calc(52% - 220px);
+      right: 3%;
+      top: calc(57% - 220px);
       width: clamp(340px, 27vw, 400px);
       height: auto;
       overflow: visible;

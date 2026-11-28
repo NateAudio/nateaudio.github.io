@@ -90,7 +90,7 @@ document.addEventListener("DOMContentLoaded", () => {
     gridContext.clearRect(0, 0, width, height);
 
     const vanishingX = width * 0.5;
-    const horizonY = height * 0.52;
+    const horizonY = height * 0.565;
     const floorHeight = height - horizonY;
 
     const cyan = [60, 244, 255];
@@ -165,10 +165,11 @@ document.addEventListener("DOMContentLoaded", () => {
     // It is thin like the navigation divider, but much quieter.
     const horizonLine = gridContext.createLinearGradient(0, 0, width, 0);
     horizonLine.addColorStop(0, "rgba(140,92,255,0.03)");
-    horizonLine.addColorStop(0.58, "rgba(140,92,255,0.05)");
-    horizonLine.addColorStop(0.76, "rgba(194,184,255,0.13)");
-    horizonLine.addColorStop(0.87, "rgba(245,239,255,0.52)");
-    horizonLine.addColorStop(0.94, "rgba(255,132,220,0.18)");
+    horizonLine.addColorStop(0.74, "rgba(194,184,255,0.13)");
+    horizonLine.addColorStop(0.80, "rgba(238,232,255,0.28)");
+    horizonLine.addColorStop(0.86, "rgba(245,239,255,0.52)");
+    horizonLine.addColorStop(0.91, "rgba(238,232,255,0.30)");
+    horizonLine.addColorStop(0.96, "rgba(255,132,220,0.15)");
     horizonLine.addColorStop(1, "rgba(255,79,216,0.025)");
 
     gridContext.beginPath();

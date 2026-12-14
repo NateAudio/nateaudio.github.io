@@ -1,0 +1,56 @@
+/* Nate Audio - Blog composition prototype */
+@media (min-width: 901px) {
+  .section-blog .section-inner {
+    position: relative;
+    z-index: 4;
+    max-width: 1120px;
+    min-height: 650px;
+  }
+
+  .section-blog .section-title,
+  .section-blog .section-description,
+  .section-blog .blog-all {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+
+  .section-blog .section-title {
+    margin-top: 0;
+  }
+
+  .section-blog .section-description {
+    margin-bottom: 52px;
+  }
+
+  .section-blog .blog-grid {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 46px;
+    align-items: flex-start;
+
+    top: 50px;
+  }
+
+  .section-blog .blog-card {
+    width: min(430px, 39%);
+  }
+
+  /* Strong, evenly-spaced staircase from upper-left to lower-right. */
+  .section-blog .blog-card:nth-child(1) { margin-left: 7%; }
+  .section-blog .blog-card:nth-child(2) { margin-left: 31%; }
+  .section-blog .blog-card:nth-child(3) { margin-left: 55%; }
+
+  .section-blog .blog-all {
+    margin-top: 92px;
+    top: 150px;
+  }
+
+}

@@ -1,0 +1,190 @@
+/* ============================================================
+   Nate Audio - Portfolio 2.0 / dark instant-photo prototype
+   ============================================================ */
+
+.section-portfolio .section-inner {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1180px;
+  min-height: 650px;
+}
+
+.section-portfolio .section-title,
+.section-portfolio .section-description {
+  position: relative;
+  z-index: 6;
+}
+
+/* Loose cluster of three dark "instant photos". */
+.portfolio-grid {
+  position: absolute;
+  z-index: 6;
+  left: 3%;
+  top: 142px;
+  width: min(650px, 58vw);
+  height: 480px;
+  display: block;
+}
+
+.portfolio-item {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  width: 286px;
+  padding: 13px 13px 15px;
+  text-align: left;
+  background: rgba(8, 8, 24, 0.97);
+  border: 1px solid rgba(140, 92, 255, 0.28);
+  border-radius: 8px;
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.36),
+    0 0 16px rgba(140, 92, 255, 0.05);
+  transform-origin: 50% 50%;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.portfolio-item:nth-child(1) {
+  left: 0;
+  top: 0;
+  z-index: 3;
+  transform: rotate(-3deg);
+}
+
+.portfolio-item:nth-child(2) {
+  left: 270px;
+  top: 84px;
+  z-index: 2;
+  transform: rotate(2.4deg);
+}
+
+.portfolio-item:nth-child(3) {
+  left: 132px;
+  top: 255px;
+  z-index: 4;
+  transform: rotate(-1.25deg);
+}
+
+.portfolio-item:hover,
+.portfolio-item:focus-within {
+  z-index: 8;
+  border-color: rgba(60, 244, 255, 0.48);
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.46),
+    0 0 16px rgba(60, 244, 255, 0.10),
+    0 0 22px rgba(255, 79, 216, 0.07);
+}
+
+.portfolio-item:nth-child(1):hover,
+.portfolio-item:nth-child(1):focus-within { transform: rotate(-2deg) translateY(-3px); }
+.portfolio-item:nth-child(2):hover,
+.portfolio-item:nth-child(2):focus-within { transform: rotate(1.4deg) translateY(-3px); }
+.portfolio-item:nth-child(3):hover,
+.portfolio-item:nth-child(3):focus-within { transform: rotate(-0.4deg) translateY(-3px); }
+
+/* Put the SoundCloud artwork first, then use our title/meta as the photo caption. */
+.portfolio-embed {
+  order: 1;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #080817;
+}
+
+.portfolio-title {
+  order: 2;
+  margin: 10px 2px 3px;
+  color: var(--text);
+  font-size: 0.98rem;
+  letter-spacing: 0.015em;
+}
+
+.portfolio-meta {
+  order: 3;
+  margin: 0 2px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.section-portfolio .soundcloud-iframe {
+  display: block;
+  width: 100%;
+  height: 245px;
+  border: 0;
+}
+
+.section-portfolio .soundcloud-credit {
+  display: none;
+}
+
+/* Portfolio landmark layer. */
+.portfolio-landmark {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* A tilted neon sign with a little 3D turn toward the viewer. */
+.portfolio-neon-clef {
+  position: absolute;
+  right: 2%;
+  top: 5%;
+  width: min(36vw, 470px);
+  height: 50%;
+  transform: perspective(900px) rotateY(-28deg) rotateZ(7deg);
+  transform-origin: 55% 56%;
+  opacity: 0.80;
+}
+
+@media (max-width: 900px) {
+  .section-portfolio .section-inner {
+    min-height: auto;
+  }
+
+  .portfolio-grid {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: min(560px, 100%);
+    height: auto;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .portfolio-item,
+  .portfolio-item:nth-child(1),
+  .portfolio-item:nth-child(2),
+  .portfolio-item:nth-child(3),
+  .portfolio-item:nth-child(1):hover,
+  .portfolio-item:nth-child(2):hover,
+  .portfolio-item:nth-child(3):hover,
+  .portfolio-item:nth-child(1):focus-within,
+  .portfolio-item:nth-child(2):focus-within,
+  .portfolio-item:nth-child(3):focus-within {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    transform: none;
+  }
+
+  .section-portfolio .soundcloud-iframe { height: 220px; }
+
+  .portfolio-neon-clef {
+    right: -22%;
+    top: 19%;
+    width: 76vw;
+    height: 64%;
+    opacity: 0.16;
+    transform: perspective(700px) rotateY(-18deg) rotateZ(5deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .portfolio-item { padding: 10px 10px 12px; }
+  .section-portfolio .soundcloud-iframe { height: 190px; }
+  .portfolio-neon-clef { opacity: 0.11; }
+}

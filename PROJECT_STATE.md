@@ -5,22 +5,12 @@
 **Project:** Nate Audio  
 **Repository:** nateaudio.github.io  
 **Platform:** GitHub Pages / Jekyll  
-**Current phase:** Baseline cleanup and modernization  
-**Development status:** Existing live site is functional; cleanup is beginning from a known-good baseline.
+**Current phase:** Desktop visual modernization substantially complete; remaining section landmarks and mobile simplification are next.  
+**Development status:** Current desktop Home and Portfolio designs are published and considered known-good checkpoints. Blog and Contact already function and should receive only restrained landmark additions before a dedicated mobile cleanup pass.
 
----
+## 1. Project Purpose
 
-# 1. Project Purpose
-
-Nate Audio is a personal music portfolio and blog.
-
-The primary purpose of the site is to provide a distinctive place to showcase music and sound-design work, particularly work relevant to video games and other interactive or independent projects.
-
-The site should be useful when sharing work with potential collaborators, musicians, producers, game developers, or other people interested in working together.
-
-The blog provides a separate place for longer-form thoughts about music, sound design, game audio, technology, creative work, and related subjects.
-
-The goal is not to turn the site into a large or complicated web application.
+Nate Audio is a personal music portfolio and blog for music and sound-design work, particularly work relevant to games, interactive media, podcasts, streams, and independent creative projects.
 
 The site should remain:
 
@@ -32,544 +22,390 @@ The site should remain:
 - maintainable
 - easy to update
 
----
+The project deliberately favors a custom synthwave/retro identity over a generic portfolio template.
 
-# 2. Development Philosophy
+## 2. Development Philosophy
 
-The existing website is a working project, not a failed prototype.
+Treat the existing website as a working project, not a failed prototype.
 
-Modernization should therefore happen incrementally rather than through a complete rewrite.
+Guiding rule:
 
-The guiding rule is:
+**Preserve working behavior first. Improve implementation second. Redesign creatively only when intentional.**
 
-> Preserve working behavior first. Improve implementation second. Redesign creatively only when intentional.
-
-Technical cleanup should not remove personality merely for the sake of architectural purity.
-
-The desired standard is:
+The desired standard remains:
 
 **Clean + understandable + maintainable + accessible + reliable + expressive.**
 
----
+The recent Home and Portfolio redesigns confirm that unusual visual ideas are welcome when they strengthen the identity of Nate Audio, but successful states should be frozen rather than endlessly polished.
 
-# 3. Source of Truth and Development Workflow
+## 3. Source of Truth and Development Workflow
 
 The authoritative development copy is the local Git repository:
 
-C:\Users\nwn27\Documents\Projects\nateaudio.github.io
+`C:\Users\nwn27\Documents\Projects\nateaudio.github.io`
 
-Git provides local version history.
+Git provides local version history. GitHub is the remote repository and publishing source for the live GitHub Pages website.
 
-The GitHub repository provides the remote repository and deployment source for the live GitHub Pages website.
+A separate OneDrive copy is used only as a Copilot review checkpoint:
 
-A separate OneDrive copy is used as a collaboration checkpoint so Microsoft Copilot can inspect the current project state:
+`C:\Users\nwn27\OneDrive\Projects\nateaudio.github.io`
 
-C:\Users\nwn27\OneDrive\Projects\nateaudio.github.io
+The OneDrive copy is **not** a second development repository and should not be edited independently.
 
-The OneDrive copy is NOT a second development repository.
+Normal flow:
 
-Changes flow in one direction:
+`Local working repository -> Git history -> OneDrive review checkpoint`
 
-Local working repository
-→ Git history
-→ OneDrive checkpoint for review
+When publishing:
 
-and, when ready for publication:
+`Local Git repository -> GitHub -> GitHub Pages`
 
-Local Git repository
-→ GitHub
-→ GitHub Pages
+### Important Copilot baseline rule
 
----
+When reviewing Nate Audio through Microsoft 365, use the synchronized `OneDrive\Projects\nateaudio.github.io` project checkpoint. **Ignore the Microsoft Copilot Chat Files folder when establishing the Nate Audio project baseline.** It may contain old generated copies and can create false version conflicts.
 
-# 4. OneDrive Checkpoint Workflow
+When the user directly attaches current local project files, those files take precedence for the active iteration.
+
+## 4. OneDrive Checkpoint Workflow
 
 The repository contains:
 
 `sync-to-onedrive.ps1`
 
-This PowerShell script mirrors the current local source tree into the OneDrive checkpoint.
+Run it from the repository root with:
 
-The script intentionally excludes generated or unnecessary development directories including:
+```powershell
+.\sync-to-onedrive.ps1
+```
 
-- `.git`
-- `_site`
-- `vendor`
-- `node_modules`
+The script mirrors the local source tree to:
 
-The local repository remains authoritative.
+`C:\Users\nwn27\OneDrive\Projects\nateaudio.github.io`
 
-Do not manually develop separate versions of files in the OneDrive checkpoint.
+It excludes generated or unnecessary development directories including `.git`, `_site`, `vendor`, and `node_modules`.
 
----
+A successful Robocopy run proves the local OneDrive checkpoint was updated. The OneDrive desktop application then uploads that checkpoint to the OneDrive cloud, so the OneDrive application must be running for cloud review.
 
-# 5. Git Baseline
+## 5. Git and Publishing Workflow
 
-At the start of the cleanup project:
+Before a new piece of work:
 
-- Branch: `main`
-- Git working tree was clean.
-- Local `main` matched `origin/main`.
-- Last pre-cleanup site commit: `9c6dc88` (`Blog Test`)
-- Repository remote:
-  `https://github.com/NateAudio/nateaudio.github.io`
+```powershell
+git status
+```
 
-The OneDrive checkpoint script was subsequently added in commit:
+For a known-good checkpoint:
 
-`49720d3` - `Add OneDrive checkpoint script`
+```powershell
+git add .
+git status
+git commit -m "Describe the checkpoint"
+git status
+.\sync-to-onedrive.ps1
+git push
+```
 
-At that point local `main` was one commit ahead of `origin/main`.
+Then verify the live site at:
 
-This establishes the known-good starting point for the modernization work.
+`https://nateaudio.github.io/`
 
----
+Use `Ctrl+F5` after meaningful CSS/JavaScript visual changes and when validating the live site. LiveReload/browser caching can otherwise show stale assets and make the apparent visual state differ from the actual source files.
 
-# 6. Current Architecture
+## 6. Current Architecture
 
-Nate Audio is a small custom Jekyll website hosted using GitHub Pages.
+Nate Audio remains a small custom Jekyll site hosted with GitHub Pages.
 
-Important project areas include:
+### `index.html`
 
-## Site configuration
+Homepage structure including:
 
-`_config.yml`
-
-Contains Jekyll site configuration, including the site title, description, URL, Markdown configuration, and plugins.
-
-## Homepage
-
-`index.html`
-
-The homepage currently uses `layout: null` and contains its own HTML document structure.
-
-It contains:
-
-- site navigation
-- hero section
-- interactive canvas visualizer
-- portfolio
-- SoundCloud embeds
-- blog preview
-- contact section
-- audio element
-- JavaScript include
-
-## Shared content layout
-
-`_layouts/default.html`
-
-Used primarily by blog/content pages.
-
-It provides:
-
-- standard HTML document structure
 - navigation
-- global stylesheet
-- page content container
-- JavaScript include
+- Home/Hero
+- interactive visualizer
+- Portfolio
+- SoundCloud embeds
+- recent Blog preview
+- Contact
+- audio element
+- script/style includes
 
-## Blog index
+### `css/style.css`
 
-`blog/index.md`
+Main site styling:
 
-Automatically loops through Jekyll posts and displays their titles, dates, excerpts, and links.
+- design tokens and palette
+- navigation
+- Hero
+- Blog and Contact presentation
+- general responsive behavior
+- shared components and animations
 
-## Blog posts
+### `css/portfolio.css`
 
-`_posts/`
+Portfolio-specific presentation. Keep Portfolio experimentation isolated here rather than casually rewriting the main stylesheet.
 
-Posts use Jekyll's standard date-prefixed filename convention:
+Current desktop Portfolio behavior includes the overlapping artwork-forward SoundCloud card cluster and its interaction states.
 
-`YYYY-MM-DD-title.md`
+### `js/grid.js`
 
-Posts use YAML front matter for page metadata.
+Global visual environment:
 
-## Styles
+- fixed perspective grid
+- shared horizon
+- responsive redraw behavior
 
-`css/style.css`
+Do not move section landmarks into this file.
 
-Contains the visual design of the website, responsive behavior, synthwave styling, animations, portfolio/blog presentation, visualizer styling, and content-page styling.
+### `js/landmark.js`
 
-## JavaScript
+Section-specific decorative/environmental artwork:
 
-`js/main.js`
+- Home segmented planet and local flare
+- Portfolio neon treble clef
+- future Blog computer/terminal landmark
+- future Contact envelope/message landmark
 
-Contains the interactive homepage behavior, including:
+### `js/main.js`
 
-- canvas sizing
-- idle visualizer animation
-- audio analysis
-- audio-reactive rendering
-- reactive title/navigation effects
-- playback interaction
-- visualizer start/stop state
+Home interactive/audio-reactive Canvas:
 
-## Static assets
+- musical-note idle constellation
+- audio playback interaction
+- staff/traveling-note animation
+- audio analysis and reactive effects
+- Hero/navigation response
 
-`assets/`
+### Blog architecture
 
-Contains audio, images, and other static media used by the site.
+`_posts/`, `blog/index.md`, and `_layouts/default.html` remain the Jekyll content system for posts and content pages.
 
----
+## 7. Current Visual Identity
 
-# 7. Current Visual Identity
+The site currently uses:
 
-The existing site intentionally uses a synthwave-inspired aesthetic.
-
-Important characteristics include:
-
-- very dark blue/black backgrounds
-- cyan accents
-- magenta accents
-- glowing elements
-- grid imagery
-- animated elements
-- retro visualizer imagery
+- midnight blue/black backgrounds
+- cyan, violet, and magenta accents
+- restrained glow
+- a full-width synthwave perspective grid
+- a shared horizon line
+- section-specific environmental landmarks
 - music-note motifs
+- subtle interactive surprises rather than constant maximal animation
 
-These characteristics are part of the site's personality and should not be removed merely as part of technical cleanup.
+Each homepage section may have its own landmark, but the landmark should support the content rather than dominate it.
 
-Creative redesign decisions will happen separately after the existing implementation has been cleaned and documented.
+## 8. Known-Good Desktop Home State - FROZEN FOR NOW
 
----
+Desktop Home is considered successful and should not be redesigned during Blog/Contact work.
 
-# 8. Known-Good Behaviors
+Preserve:
 
-The following behavior should be preserved during the cleanup phase unless a change is explicitly intentional.
+- `NATE AUDIO` Hero hierarchy
+- fixed synthwave grid and explicit horizon
+- tuned horizon position
+- dark segmented planet on the right
+- planet stored in `landmark.js`, separate from `grid.js`
+- planet seated visually at the horizon
+- musical-note idle constellation restricted to the sky above the horizon
+- notes visually functioning as the star field
+- notes kept away from the planet region
+- `...listen closely` prompt
+- interactive musical-note trigger positioned just above/near the prompt
+- existing audio-reactive visualizer behavior
+- current dark restrained palette
 
-## Homepage
+Do not restart planet/horizon alignment work unless an actual regression is found.
 
-- Site loads successfully.
-- Fixed navigation is present.
-- Home navigation reaches the hero.
-- Portfolio navigation reaches the portfolio section.
-- Blog navigation reaches the blog section.
-- Contact navigation reaches the contact section.
-- Hero content displays correctly.
-- Homepage sections use the existing scrolling experience.
+## 9. Known-Good Desktop Portfolio State - FROZEN FOR NOW
 
-## Portfolio
+Desktop Portfolio is considered successful and is published.
 
-- Three portfolio entries are currently displayed.
-- SoundCloud players render.
-- SoundCloud tracks can be accessed from the portfolio area.
+Preserve the concept:
 
-## Blog
+- three featured SoundCloud works
+- artwork-forward SoundCloud visual players
+- players presented as overlapping dark synthwave "instant-photo" cards
+- cards intentionally use different subtle rotations
+- cards intentionally overlap as a loose cluster rather than a neat grid or staircase
+- card titles/meta form the caption area beneath the artwork/player
+- interacting with a card brings that card visually forward in the stack
+- hover/focus gives the selected card a restrained cyan/blue highlight
+- this bring-to-front interaction is considered a particularly successful and distinctive Portfolio feature
+- large neon-outline treble-clef landmark on the right
+- clef uses violet/cyan/magenta neon treatment and sits above the horizon
+- substantial negative space remains around the cluster and landmark
 
-- Homepage automatically displays recent Jekyll posts.
-- "View all posts" opens the blog index.
-- Blog index automatically lists posts.
-- Individual blog posts render through the Jekyll content system.
+Do not "clean up" the overlap into three ordinary equal cards. The loose stack and bring-to-front behavior are intentional.
 
-## Interactive audio / visualizer
+## 10. Blog State
 
-- The hero includes an interactive music-note control.
-- The control starts audio playback.
-- Canvas visualization responds to audio.
-- Navigation and hero visual effects react while audio is playing.
-- Stopping/ending playback returns the visualizer toward its idle state.
-- Idle animation and active playback rendering are intended to remain separate animation loops.
+The current Blog presentation is fundamentally liked and should not be redesigned.
 
-## Contact
+Next Blog task:
 
-- Contact section displays the Nate Audio email address.
-- Email address functions as a mail link.
+- preserve existing Blog cards/content behavior
+- add a restrained retro-computer / terminal-style landmark
+- allow the landmark to create identity for the section without interfering with reading or navigation
 
----
+The automatic Jekyll recent-post preview, Blog index, and individual post rendering should remain intact.
 
-# 9. Read-Only Audit Summary
+## 11. Contact State
 
-The initial repository audit found that the overall architecture is appropriate for this project.
+The current Contact section is fundamentally liked and should not be redesigned.
 
-A complete rewrite is NOT recommended.
+Next Contact task:
 
-Most technical debt appears to have resulted from iterative additions and fixes rather than a fundamentally poor architecture.
+- preserve existing invitation text and mail link
+- add a restrained envelope/message-style landmark
+- keep the page simple and readable
 
-The cleanup project should therefore focus on clarification, consolidation, reliability, accessibility, and documentation.
+## 12. Mobile State - NEEDS A DEDICATED SIMPLIFICATION PASS
 
----
+The desktop design is intentionally theatrical and should not simply be shrunk onto a phone.
 
-# 10. KEEP
+Testing on a real phone through the local Jekyll server showed that the current mobile presentation has become unnecessarily complicated.
 
-The following concepts should currently be preserved.
+Mobile should be treated as a deliberately simpler presentation of the same site.
 
-- Jekyll
-- GitHub Pages
-- `_posts` blog architecture
-- shared blog/content layout
-- lightweight static-site architecture
-- CSS custom properties/design tokens
-- synthwave visual identity
-- SoundCloud portfolio concept
-- interactive homepage audio
-- audio-reactive canvas concept
-- automatic homepage blog preview
-- automatic blog index
-- intentionally custom visual effects
+Likely direction:
 
-"KEEP" does not mean the implementation can never be improved.
+- preserve palette, typography, content, and identity
+- simplify or reduce decorative landmarks
+- reduce the number/complexity of Home idle notes as needed
+- keep Home interaction understandable on touch
+- straighten and vertically stack Portfolio cards rather than reproducing the desktop overlap
+- do not depend on hover behavior on touch devices
+- consider fading/removing the Portfolio clef if it competes with content
+- keep Blog and Contact straightforward single-column experiences
+- review whether scroll snap improves or harms mobile usability
 
-It means these concepts are currently considered part of the site's good foundation.
+Do not redesign mobile simultaneously with the remaining desktop Blog/Contact landmark work. Finish the simple desktop landmarks first, then perform one dedicated mobile pass.
 
----
+## 13. Local Mobile Testing
 
-# 11. CLEAN
+To test the local Jekyll site on a phone on the same network, start Jekyll so it listens beyond localhost:
 
-The following areas work but should be made easier to understand and maintain.
+```powershell
+bundle exec jekyll serve --livereload --incremental --host 0.0.0.0
+```
 
-## CSS organization
+Use `ipconfig` to find the development PC's local IPv4 address, then open the PC address with port 4000 on the phone, for example:
 
-Current CSS shows evidence of iterative development.
+`http://192.168.x.x:4000`
 
-Cleanup candidates include:
+If the phone cannot connect, confirm both devices are on the same trusted network and that Windows Firewall permits the connection.
 
-- overlapping responsive declarations
-- repeated selectors
-- repeated properties
-- historical/workaround comments
-- unclear separation between desktop and mobile behavior
-- opportunities to organize related rules into clearer sections
+## 14. Known-Good Functional Behavior
 
-The cleanup must respect CSS cascade behavior and should not blindly consolidate rules without testing.
+Preserve unless intentionally changing:
 
-## Homepage HTML
+### Navigation
 
-Potential cleanup includes:
+- fixed navigation displays
+- Home, Portfolio, Blog, and Contact links reach their sections
 
-- clearer organization
-- reducing presentation styles embedded directly in markup
-- especially repetitive SoundCloud attribution styling
-- improving comments
+### Home audio / visualizer
 
-## Comments
+- musical-note control starts/stops audio
+- canvas responds to music
+- Hero/title/navigation effects react during playback
+- visualizer returns toward idle behavior afterward
 
-Comments should explain:
+### Portfolio
 
-- why code exists
-- what a section controls
-- browser-specific workarounds
-- relationships between components
-- values likely to be safely changed later
+- all three SoundCloud players render and remain usable
+- overlapping-card interaction does not prevent playback
 
-Comments should not simply narrate obvious syntax.
+### Blog
 
-They should be useful to a future maintainer who is not an experienced programmer.
+- Homepage recent-post preview populates automatically from Jekyll posts
+- Blog index lists posts
+- individual posts render through Jekyll
 
-## Git housekeeping
+### Contact
 
-`.gitignore` is currently very small and should eventually be reviewed against the actual files produced by the local development workflow.
+- email address displays and remains a working mail link
 
----
+## 15. Technical / Maintenance Notes
 
-# 12. FIX
+- Keep local Git as the authoritative source.
+- Prefer focused changes and test them before stacking additional edits.
+- Complete replacement files are preferable when fragmented edits would be easy to misapply.
+- Do not silently change unrelated layout, dimensions, behavior, or visual decisions while editing another feature.
+- Establish the current baseline from the local repo or synchronized project checkpoint before editing long-running work.
+- Use hard refreshes when validating visual CSS/JS changes.
+- Preserve explanatory comments useful to a capable coding beginner.
 
-These items may represent actual correctness or reliability problems rather than cosmetic cleanup.
+Areas still worth eventual cleanup/review:
 
-## Audio playback state
-
-The current JavaScript begins visual "playing" behavior immediately after requesting audio playback.
-
-If `audio.play()` fails, the interface may still enter its playing state.
-
-Playback state should eventually reflect successful audio playback rather than merely the request to begin playback.
-
-## README
-
-The current README does not meaningfully document the project.
-
-It should eventually explain:
-
-- what Nate Audio is
-- repository structure
-- local development
-- Jekyll workflow
-- how to add blog posts
-- how to update portfolio content
-- how to test changes
-- checkpoint workflow
-- deployment workflow
-
-## Blog front matter
-
-Blog post front matter should be checked directly in the source repository for consistency before modifying any posts.
-
-Do not assume that formatting differences seen through search/indexing necessarily represent malformed local source.
-
----
-
-# 13. IMPROVE
-
-These are worthwhile improvements but are not considered evidence that the current site is broken.
-
-## Accessibility
-
-Review:
-
-- keyboard focus styling
-- audio control state
-- screen-reader labeling
+- mobile responsive behavior
+- accessibility and focus behavior
 - reduced-motion behavior
-- color contrast
-- navigation semantics
-- mobile interaction behavior
+- CSS organization after the creative work stabilizes
+- general metadata and maintainability
 
-The existing visual identity should be retained while improving accessibility.
+Avoid broad technical cleanup while visual sections are still intentionally being completed.
 
-## Maintainability
+## 16. Immediate Roadmap
 
-Consider:
+### Desktop
 
-- clearer organization of JavaScript responsibilities
-- improved configuration grouping
-- reusable portfolio data/templates
-- consistent Jekyll conventions
-- better site metadata
-- clearer developer documentation
+1. **Blog computer/terminal landmark**
+   - preserve current Blog layout
+   - add only the landmark treatment
 
----
+2. **Contact envelope/message landmark**
+   - preserve current Contact layout
+   - add only the landmark treatment
 
-# 14. LATER / CREATIVE REDESIGN
+### Mobile
 
-Do not mix these changes into the initial technical cleanup.
+3. **Dedicated mobile simplification pass**
+   - Home
+   - Portfolio
+   - Blog
+   - Contact
+   - navigation / scroll behavior
+   - test on actual phone
 
-They require a separate creative discussion.
+### Final cleanup
 
-Potential future areas include:
+4. Regression/accessibility pass after the visual design has stabilized.
 
-- improved portfolio presentation
-- stronger emphasis on video-game music
-- improved presentation of individual projects
-- visual identity refinements
-- canvas visualizer redesign
-- richer music interaction
-- blog categories/tags
-- social sharing metadata
-- article/content revisions
-- clearer collaboration/call-to-action messaging
+## 17. Regression Rule
 
-The existing visualizer should not be removed merely because its implementation can be improved.
-
-Its core concept, a music portfolio whose visual presentation reacts to music, is considered valuable and worth exploring further.
-
----
-
-# 15. Current Cleanup Roadmap
-
-The planned cleanup sequence is:
-
-## Phase 0 - Development workflow
-
-Status: COMPLETE
-
-- Verify Git repository
-- Verify GitHub remote
-- Verify clean baseline
-- Create OneDrive checkpoint workflow
-- Test PowerShell synchronization
-- Git-track checkpoint script
-
-## Phase 1 - Repository audit and documentation
-
-Status: IN PROGRESS
-
-- Perform read-only repository audit
-- Create PROJECT_STATE.md
-- Expand README.md
-- Establish regression checklist
-
-## Phase 2 - Structural cleanup
-
-Planned:
-
-1. HTML organization
-2. CSS consolidation
-3. JavaScript organization
-4. Playback-state reliability fix
-5. Comment/documentation improvements
-
-Each change should be small enough to test and understand before continuing.
-
-## Phase 3 - Accessibility
-
-Planned:
-
-- keyboard behavior
-- focus states
-- reduced-motion support
-- interactive-control state
-- contrast review
-- mobile interaction review
-
-## Phase 4 - Clean baseline validation
-
-Planned:
-
-- run local Jekyll build
-- run regression checklist
-- verify desktop behavior
-- verify mobile behavior
-- verify blog behavior
-- verify audio/visualizer behavior
-- Git commit
-- OneDrive checkpoint
-- push to GitHub
-- verify GitHub Pages deployment
-
-At completion:
-
-**OLD NATE AUDIO = CLEAN**
-
-## Phase 5 - Creative modernization
-
-Only after the technical baseline is clean:
-
-- review what should be kept
-- review what should change
-- reconsider portfolio presentation
-- reconsider homepage experience
-- explore visualizer 2.0
-- develop stronger Nate Audio identity
-- expand and refine blog direction
-
----
-
-# 16. Regression Rule
-
-Before changing an existing behavior, first determine whether the change is intentional.
-
-If an existing behavior changes unexpectedly:
+If working behavior changes unexpectedly:
 
 1. Stop.
-2. Identify which change caused the regression.
-3. Fix the regression or revert the change.
-4. Do not stack additional cleanup on top of unexplained behavior.
+2. Identify the specific change that caused the regression.
+3. Fix or revert it.
+4. Confirm known-good behavior has returned.
+5. Only then continue.
 
-Git should be used to create small known-good checkpoints throughout the cleanup.
+Do not bury unexplained breakage under additional changes.
 
----
-
-# 17. Working Agreement
+## 18. Working Agreement
 
 During collaborative development:
 
-- The local repository is authoritative.
-- Git records meaningful milestones.
-- OneDrive provides review checkpoints.
-- GitHub provides remote version history and live deployment.
-- Changes should be explained in beginner-friendly language.
-- Important code should contain explanatory comments.
-- Complete replacement files are preferred when fragmented edits would be error-prone.
-- Working behavior should not be changed accidentally during cleanup.
-- Creative redesign should remain separate from technical cleanup unless intentionally combined.
+- local Git repo is authoritative
+- Git records meaningful checkpoints
+- OneDrive project mirror provides Copilot review checkpoints
+- GitHub provides remote history and live deployment
+- ignore Microsoft Copilot Chat Files for Nate Audio baseline reconstruction
+- explain commands and unfamiliar concepts in beginner-friendly language
+- use complete replacement files when safer than patchwork edits
+- treat explicit user-confirmed visual states as authoritative
+- keep creative experiments proportional to the problem being solved
 
----
+## Current restart point
 
-# 18. Immediate Next Steps
+If returning after another break:
 
-1. Add this PROJECT_STATE.md file.
-2. Review it for accuracy.
-3. Commit it as a documentation-only checkpoint.
-4. Sync the repository to OneDrive.
-5. Verify the synced PROJECT_STATE.md.
-6. Begin the README/documentation cleanup.
-7. Establish the regression checklist before modifying functional website code.
+1. Open `C:\Users\nwn27\Documents\Projects\nateaudio.github.io` in VS Code.
+2. Run `git status`.
+3. Start localhost with Jekyll.
+4. Use `Ctrl+F5` to ensure browser assets are current.
+5. If Copilot needs the source, run `.\sync-to-onedrive.ps1` and allow OneDrive to finish cloud sync.
+6. Resume with the Blog retro-computer landmark, then Contact envelope landmark.
+7. Leave desktop Home and Portfolio alone unless a regression is discovered.

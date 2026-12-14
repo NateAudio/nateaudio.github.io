@@ -1,0 +1,8 @@
+/* Nate Audio - Contact composition */
+@media (min-width: 901px) {
+  .section-contact .contact-inner {
+    position: relative;
+    z-index: 4;
+    top: -105px;
+  }
+}

@@ -80,6 +80,45 @@ document.addEventListener("DOMContentLoaded", () => {
         opacity: .09;
       }
     }
+
+    .contact-landmark {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .contact-neon-envelope {
+      position: absolute;
+      right: 6%;
+      top: 62%;
+      width: clamp(320px, 31vw, 470px);
+      height: auto;
+      transform: perspective(900px) rotateY(-24deg) rotateZ(3deg);
+      transform-origin: 55% 52%;
+      opacity: .74;
+      overflow: visible;
+    }
+
+    @media (max-width: 900px) {
+      .contact-neon-envelope {
+        right: -10%;
+        top: 66%;
+        width: clamp(270px, 58vw, 380px);
+        opacity: .15;
+        transform: perspective(700px) rotateY(-18deg) rotateZ(2deg);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .contact-neon-envelope {
+        right: -24%;
+        top: 69%;
+        width: 300px;
+        opacity: .09;
+      }
+    }
   `;
 
   document.head.append(landmarkStyles);
@@ -120,6 +159,9 @@ document.addEventListener("DOMContentLoaded", () => {
           <clipPath id="planetAboveHorizon">
             <rect x="50" y="20" width="300" height="200" />
           </clipPath>
+          <clipPath id="sunDisc">
+            <circle cx="200" cy="150" r="112" />
+          </clipPath>
 
           <linearGradient id="planetFlare" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0" stop-color="#8c5cff" stop-opacity="0" />
@@ -134,15 +176,32 @@ document.addEventListener("DOMContentLoaded", () => {
           </filter>
         </defs>
 
-        <circle
-          cx="200"
-          cy="150"
-          r="112"
-          fill="url(#moonBody)"
-          opacity="1"
-          mask="url(#moonSlices)"
-          clip-path="url(#planetAboveHorizon)"
-        />
+        <!-- Segmented neon synth-sun. Three slightly offset copies of the SAME
+             masked bands create chromatic neon fuzz without drawing both edges
+             of every horizontal gap as separate lines. -->
+        <circle cx="203" cy="151.5" r="112"
+          fill="#ff4fd8" opacity="0.16"
+          mask="url(#moonSlices)" mask="url(#moonSlices)" clip-path="url(#planetAboveHorizon)" />
+        <circle cx="197.5" cy="148.5" r="112"
+          fill="#3cf4ff" opacity="0.10"
+          mask="url(#moonSlices)" mask="url(#moonSlices)" clip-path="url(#planetAboveHorizon)" />
+        <circle cx="200" cy="150" r="112"
+          fill="#321d3b" opacity="0.31"
+          mask="url(#moonSlices)" mask="url(#moonSlices)" clip-path="url(#planetAboveHorizon)" />
+
+        <!-- Soft glow plus a crisp violet perimeter, like the clef treatment. -->
+        <circle cx="200" cy="150" r="112" fill="none"
+          stroke="#8c5cff" stroke-width="10" opacity="0.10"
+          mask="url(#moonSlices)" clip-path="url(#planetAboveHorizon)" filter="url(#planetBloom)" />
+        <circle cx="202" cy="151" r="112" fill="none"
+          stroke="#ff4fd8" stroke-width="4.2" opacity="0.22"
+          mask="url(#moonSlices)" clip-path="url(#planetAboveHorizon)" />
+        <circle cx="200" cy="150" r="112" fill="none"
+          stroke="#8c5cff" stroke-width="3" opacity="0.70"
+          mask="url(#moonSlices)" clip-path="url(#planetAboveHorizon)" />
+        <circle cx="198" cy="148.5" r="112" fill="none"
+          stroke="#3cf4ff" stroke-width="1" opacity="0.44"
+          mask="url(#moonSlices)" clip-path="url(#planetAboveHorizon)" />
 
         <line x1="55" y1="220" x2="345" y2="220"
           stroke="url(#planetFlare)" stroke-width="10" opacity="0.16"
@@ -262,6 +321,68 @@ document.addEventListener("DOMContentLoaded", () => {
       </svg>
     `;
     blog.prepend(landmark);
+  }
+
+  const contact = document.querySelector(".section-contact");
+  if (contact) {
+    const landmark = document.createElement("div");
+    landmark.className = "contact-landmark";
+    landmark.setAttribute("aria-hidden", "true");
+    landmark.innerHTML = `
+      <svg class="contact-neon-envelope" viewBox="0 0 620 390"
+        preserveAspectRatio="xMidYMid meet" focusable="false" aria-hidden="true">
+        <defs>
+          <filter id="envelopeGlow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="7" result="blur" />
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <linearGradient id="envelopeFace" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#3cf4ff" stop-opacity=".035"/>
+            <stop offset=".55" stop-color="#8c5cff" stop-opacity=".075"/>
+            <stop offset="1" stop-color="#ff4fd8" stop-opacity=".025"/>
+          </linearGradient>
+        </defs>
+
+        <!-- One clean envelope drawing. CSS provides the 3/4 turn to the whole object. -->
+        <path d="M82 74 H538 Q554 74 554 90 V306 Q554 322 538 322 H82 Q66 322 66 306 V90 Q66 74 82 74Z"
+          fill="url(#envelopeFace)" stroke="none"/>
+
+        <!-- CLEF-STYLE NEON: exact same geometry repeated at different weights/colors. -->
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <!-- bloom -->
+          <g stroke="#8c5cff" stroke-width="13" opacity=".12" filter="url(#envelopeGlow)">
+            <path d="M82 74 H538 Q554 74 554 90 V306 Q554 322 538 322 H82 Q66 322 66 306 V90 Q66 74 82 74Z"/>
+            <path d="M72 86 L310 224 L548 86"/>
+            <path d="M72 310 L246 208"/>
+            <path d="M548 310 L374 208"/>
+          </g>
+          <!-- magenta echo, deliberately slightly heavier but NOT geometrically offset -->
+          <g stroke="#ff4fd8" stroke-width="5.4" opacity=".24">
+            <path d="M82 74 H538 Q554 74 554 90 V306 Q554 322 538 322 H82 Q66 322 66 306 V90 Q66 74 82 74Z"/>
+            <path d="M72 86 L310 224 L548 86"/>
+            <path d="M72 310 L246 208"/>
+            <path d="M548 310 L374 208"/>
+          </g>
+          <!-- violet tube -->
+          <g stroke="#8c5cff" stroke-width="3.2" opacity=".80">
+            <path d="M82 74 H538 Q554 74 554 90 V306 Q554 322 538 322 H82 Q66 322 66 306 V90 Q66 74 82 74Z"/>
+            <path d="M72 86 L310 224 L548 86"/>
+            <path d="M72 310 L246 208"/>
+            <path d="M548 310 L374 208"/>
+          </g>
+          <!-- cyan edge: exact matching segments, not independent geometry -->
+          <g stroke="#3cf4ff" stroke-width="1.1" opacity=".48">
+            <path d="M82 74 H538 Q554 74 554 90"/>
+            <path d="M310 224 L548 86"/>
+          </g>
+        </g>
+
+        <!-- small seal sits on the flap point, but lower folds stop short as in a real envelope -->
+        <circle cx="310" cy="224" r="9" fill="rgba(5,5,17,.72)"
+          stroke="#ff4fd8" stroke-width="2.1" opacity=".72"/>
+      </svg>
+    `;
+    contact.prepend(landmark);
   }
 
 });
